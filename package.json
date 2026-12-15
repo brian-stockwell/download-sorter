@@ -1,0 +1,112 @@
+{
+  "name": "download-sorter",
+  "productName": "Download Sorter",
+  "version": "1.1.0",
+  "description": "Files every new download into tidy folders, privately, with undo.",
+  "type": "module",
+  "main": "main.mjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "icons": "python3 build/make-icons.py",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "author": "Download Sorter",
+  "license": "MIT",
+  "build": {
+    "appId": "com.downloadsorter.app",
+    "productName": "Download Sorter",
+    "files": [
+      "main.mjs",
+      "preload.cjs",
+      "src/**",
+      "ui/**",
+      "assets/**",
+      "package.json",
+      "!node_modules/@napi-rs/canvas*/**",
+      "!node_modules/pdfjs-dist/{build,web,image_decoders,types,wasm,cmaps,standard_fonts}/**",
+      "!node_modules/pdfjs-dist/legacy/{web,image_decoders}/**",
+      "!node_modules/pdfjs-dist/legacy/build/*.map",
+      "!node_modules/pdfjs-dist/legacy/build/*.min.mjs",
+      "!node_modules/pdfjs-dist/legacy/build/pdf.sandbox*"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "identity": "-",
+      "icon": "build/icon.icns",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "include": "build/installer.nsh"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "Download Sorter"
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
+    }
+  },
+  "homepage": "https://github.com/brian-stockwell/download-sorter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brian-stockwell/download-sorter.git"
+  }
+}
