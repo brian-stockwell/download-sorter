@@ -27,11 +27,11 @@ Get the latest version from the [Releases page](https://github.com/brian-stockwe
 
 | Your computer | File to download |
 |---|---|
-| Mac with Apple chip (M1 or newer) | `Download Sorter-<version>-arm64.dmg` |
-| Mac with Intel chip | `Download Sorter-<version>.dmg` |
-| Windows 10 or 11 | `Download Sorter Setup <version>.exe` |
-| Linux (most PCs) | `Download Sorter-<version>.AppImage` |
-| Linux on ARM (Raspberry Pi, Asahi) | `Download Sorter-<version>-arm64.AppImage` |
+| Mac with Apple chip (M1 or newer) | `Download.Sorter-<version>-arm64.dmg` |
+| Mac with Intel chip | `Download.Sorter-<version>.dmg` |
+| Windows 10 or 11 | `Download.Sorter.Setup.<version>.exe` |
+| Linux (most PCs) | `Download.Sorter-<version>.AppImage` |
+| Linux on ARM (Raspberry Pi, Asahi) | `Download.Sorter-<version>-arm64.AppImage` |
 
 Not sure which Mac you have? Apple menu, About This Mac. "Chip: Apple M..." means Apple chip; "Processor: Intel" means Intel.
 
@@ -48,7 +48,7 @@ The installers are not code-signed yet, so your computer will warn you the first
 
 ### Windows
 
-1. Run `Download Sorter Setup <version>.exe`.
+1. Run `Download.Sorter.Setup.<version>.exe`.
 2. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
 3. The app installs for your user account only and opens when it is done.
 
@@ -56,7 +56,7 @@ If Windows 11 **Smart App Control** is switched on, it blocks unsigned apps with
 
 ### Linux
 
-1. Make the file runnable: right-click it, Properties, Permissions, tick "Allow executing as program". Or in a terminal: `chmod +x "Download Sorter-<version>.AppImage"`.
+1. Make the file runnable: right-click it, Properties, Permissions, tick "Allow executing as program". Or in a terminal: `chmod +x Download.Sorter-<version>.AppImage`.
 2. Double-click it.
 3. Keep the AppImage somewhere other than your Downloads folder (for example `~/Applications`), since that is the folder it tidies. It will not move itself, but it is easier to find there.
 
@@ -182,7 +182,7 @@ Layout: `src/engine.mjs` (sorting, undo, history), `src/config.mjs` (settings an
 ## Known limits
 
 - Installers are not code-signed. macOS and Windows warn on first open, and Windows 11 with Smart App Control on blocks unsigned apps.
-- Windows: the logic was reviewed against Microsoft's documentation and the tests run on Windows in this repository's automated checks, but day-to-day use on Windows is new. Please open an issue if something misbehaves.
+- Windows: the logic was reviewed against Microsoft's documentation and the full test suite passes on Windows, macOS and Linux in this repository's automated checks, but day-to-day use on Windows is new. Please open an issue if something misbehaves.
 - Linux: desktops with no tray area cannot show the tray icon. Matching on the download website needs the `getfattr` tool and a Chromium-based browser. On Ubuntu 24.04 the AppImage runs without Chromium's OS-level sandbox (the app only ever loads its own local page).
 - There is no automatic update yet. Check the Releases page for new versions.
 - If the sorted folder is on a drive that cannot hold a file's name (for example ":" on a USB stick), the file is saved under a cleaned-up name.
